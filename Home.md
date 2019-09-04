@@ -27,7 +27,7 @@ This must be used even when the Dataflow Analyzer is not enabled, since .NET Ana
 When your .NET application uses MS Enterprise Library to write to log files and/or to access the database.    
 
 How can one notice such a configuration is required ?
-When a loging or SQL access MS Enterprise Library method is listed in the JEE analysis log :    
+When a loging or SQL access MS Enterprise Library method is listed in the .NET analysis log :    
 
    
 
@@ -39,7 +39,7 @@ List of supported libraries and classes (partial support) for the last release :
 | MS Enterprise Library    | Microsoft.Practices.EnterpriseLibrary.Logging.LogWriter | not yet                  |
 
 
-Upside (not yet supported) :      
+Upside (not yet supported) :      none    
 
 
 
@@ -75,7 +75,8 @@ Follow the process described in [Dataflow SME kit](https://extend.castsoftware.c
 ## Analysis processing
 
 Analysis will be conducted as follow:       
-Follow the process described in [Dataflow SME kit](https://extend.castsoftware.com/V2/packages/com.castsoftware.labs.dataflow.sme.kit)
+Follow the process described in [Dataflow SME kit](https://extend.castsoftware.com/V2/packages/com.castsoftware.labs.dataflow.sme.kit)    
+You should define all methods encountered in the dataflow search, unless they will stop the search.    
 
 <a name="Checks"></a>
 ## Checks to be performed upon analysis
