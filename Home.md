@@ -1,0 +1,155 @@
+Welcome to the com.castsoftware.uc.ms.enterprise.library.blackboxes wiki!
+>Warning: The Extension described in this document is delivered as-is. This Extension is made available by CAST User Community and governed by Open Source License. Please consider all necessary steps to validate and to test the Extension in your environment before using it in production.        
+The extension is published under GNU LGPL v3 open source license
+
+# Table of content
+- [Introduction](#introduction)
+- [In what situation should you install this extension?](#situation)
+- [CAST AIP versions compatibility](#AIPcompatibility)
+- [Supported DBMS servers](#SupportedDBMS)
+- [Configuration instructions](#Configuration)
+- [Operation instructions](#Operation)
+   - [Source preparation and analysis configuration instructions](#preparation)
+   - [Analysis processing](#Analysis)
+   - [Checks to be performed upon analysis](#Checks)
+- [What results can you expect?](#expect)
+   - [List of quality rules](#rules)
+- [Known issues](#KnownIssues)
+- [Limitations and potential enhancements](#Limitations)
+
+<a name="introduction"></a>
+# Introduction 
+This extension provides a blackbox file used for C/S link resolution inside the .NET analyzer.     
+This must be used even when the Dataflow Analyzer is not enabled, since .NET Analyzer uses CASTIL for accurate C/S links resolution (dataflow mode).      
+
+<a name="situation"></a>
+# In what situation should you install this extension?
+When your .NET application uses MS Enterprise Library to write to log files and/or to access the database.    
+
+How can one notice such a configuration is required ?
+When a loging or SQL access MS Enterprise Library method is listed in the JEE analysis log :    
+
+   
+
+List of supported libraries and classes (partial support) for the last release :    
+
+| Library name             | namespace or class               | promoted in AIP since V. |
+| -------------------------|:-------------------------------- |:------------------------ |
+| MS Enterprise Library    | Microsoft.Practices.EnterpriseLibrary.Data.Database     | not yet                  |
+| MS Enterprise Library    | Microsoft.Practices.EnterpriseLibrary.Logging.LogWriter | not yet                  |
+
+
+Upside (not yet supported) :      
+
+
+
+
+<a name="AIPcompatibility"></a>
+# CAST AIP versions compatibility
+
+This extension is compatible with **all AIP versions from 8.3.3** and above, and will be also in future versions.
+
+<a name="SupportedDBMS"></a>
+# Supported DBMS servers
+
+This extension is compatible with the following DBMS servers (hosting the Analysis Service):
+
+| CAST AIP release       | CSS2 and CSS3 | Oracle | Microsoft |
+| -----------------------|:----:|:------:|:--------: |
+| All supported releases |   ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)  |    ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)   |    ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)    | 
+
+
+<a name="Configuration"></a>
+# Configuration instructions
+
+Once registered, this extension is integrated to the normal process of CAST analysis.
+
+<a name="Operation"></a>
+# Operation instructions
+
+<a name="preparation"></a>
+## Source preparation and analysis configuration instructions
+Follow the process described in [Dataflow SME kit](https://extend.castsoftware.com/V2/packages/com.castsoftware.labs.dataflow.sme.kit)
+
+<a name="Analysis"></a>
+## Analysis processing
+
+Analysis will be conducted as follow:       
+Follow the process described in [Dataflow SME kit](https://extend.castsoftware.com/V2/packages/com.castsoftware.labs.dataflow.sme.kit)
+
+<a name="Checks"></a>
+## Checks to be performed upon analysis
+
+As for any analysis, the following checks must be performed in order to ensure correct results:       
+* Check the logs described below:     
+**SecurityAnalyzer.log**     
+1) Check that the custom blackbox named **`MS.Enterprise.Library.Data+Logger.2.4.0`** (version will vary) has been loaded correctly as follow:              
+
+2019-09-02 19:24:30,179 [1] INFO  Adding blackbox C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.ms.enterprise.library.blackboxes.2.4.0\configuration\blackboxes\MS.Enterprise.Library.Data+Logger.blackbox.xml    
+2019-09-02 19:24:30,180 [1] INFO  Validating MS.Enterprise.Library.Data+Logger.2.4.0    
+2019-09-02 19:24:30,215 [1] WARN  A method overrides that existing method: [cast#lib]Database.write([cast#lib]!!0)    
+2019-09-02 19:24:30,216 [1] WARN  A method overrides that existing method: [cast#lib]Database.write([cast#lib]!!0)    
+2019-09-02 19:24:30,216 [1] WARN  A method overrides that existing method: [cast#lib]Database.write([cast#lib]!!0)    
+2019-09-02 19:24:30,216 [1] WARN  A method overrides that existing method: [cast#lib]Database.write([cast#lib]!!0)    
+2019-09-02 19:24:30,216 [1] WARN  A method overrides that existing method: [cast#lib]Database.write([cast#lib]!!0)    
+2019-09-02 19:24:30,216 [1] WARN  A method overrides that existing method: [cast#lib]Database.write([cast#lib]!!0)    
+2019-09-02 19:24:30,216 [1] WARN  A method overrides that existing method: [cast#lib]Database.write([cast#lib]!!0)    
+2019-09-02 19:24:30,216 [1] WARN  A method overrides that existing method: [cast#lib]Log.write([cast#lib]!!0)    
+2019-09-02 19:24:30,216 [1] WARN  A method overrides that existing method: [cast#lib]Log.write([cast#lib]!!0)    
+2019-09-02 19:24:30,216 [1] WARN  A method overrides that existing method: [cast#lib]Log.write([cast#lib]!!0)    
+2019-09-02 19:24:30,216 [1] WARN  A method overrides that existing method: [cast#lib]Log.write([cast#lib]!!0)    
+2019-09-02 19:24:30,216 [1] WARN  A method overrides that existing method: [cast#lib]Log.write([cast#lib]!!0)    
+2019-09-02 19:24:30,216 [1] WARN  A method overrides that existing method: [cast#lib]Log.write([cast#lib]!!0)    
+2019-09-02 19:24:30,216 [1] WARN  A method overrides that existing method: [cast#lib]Log.write([cast#lib]!!0)    
+2019-09-02 19:24:30,216 [1] WARN  A method overrides that existing method: [cast#lib]Log.write([cast#lib]!!0)    
+2019-09-02 19:24:30,216 [1] WARN  A method overrides that existing method: [cast#lib]Log.write([cast#lib]!!0)    
+2019-09-02 19:24:30,217 [1] WARN  A method overrides that existing method: [cast#lib]Log.write([cast#lib]!!0)    
+2019-09-02 19:24:30,217 [1] WARN  A method overrides that existing method: [cast#lib]Log.write([cast#lib]!!0)    
+2019-09-02 19:24:30,217 [1] WARN  A method overrides that existing method: [cast#lib]Log.write([cast#lib]!!0)    
+2019-09-02 19:24:30,217 [1] WARN  A method overrides that existing method: [cast#lib]Log.write([cast#lib]!!0)    
+
+
+2) Check that the search **!!!Process flaw 15 of 22: Log forging** has couple of entrypoints (the number of calls to logging target methods (info, warn, debug, fatal, verbose, ...). This is the number of flaw searches.     
+**`Tested= 0 entrypoints, Found= 0 flaws`**     would be the sign that either the application does not use MS Enterprise Library loging directly, or that the blackbox did not apply correctly.    
+
+Same with **!!!Process flaw 7 of 22: SQL injection & Second order SQL injection**.     
+Note: the number of searches varies depending on your AIP release : "of 22" is for AIP 8.3.15.    
+
+
+<a name="expect"></a>
+# What results can you expect?
+
+Flaw searches for following QRs will be enabled for .NET applications using MS Enterprise library.     
+"Avoid Log forging vulnerabilities"     
+"Avoid SQL injection vulnerabilities"        
+
+Starting from these newly defined targets, the searches will try to resolve the parameters and eventually find a tainted input.      
+
+<a name="rules"></a>
+## List of quality rules
+
+none
+
+
+<a name="KnownIssues"></a>
+# Known issues
+
+- none
+
+<a name="Limitations"></a>
+# Limitations and potential enhancements
+
+- methods other than logging or SQL access should be defined as collection, in order to favor DF engine not to stop on undefined methods (DF inside .NET Analyzer does not use on-the-fly algo).    
+-  define same SQL targets also for [cast#lib]Database.read, to enable correctly the new QR "Avoid second order SQL injection". (QR new in AIP 8.2.15)            
+
+
+## Release Notes
+
+## Version 2.4.0 Release Notes
+* Initial publication, after several private tests of first target definition
+*  Defines 7 target methods for Log Forging
+*  Defines 8 target methods for SQL injection
+
+## Version 2.5.0 Release Notes
+* future release, based on feedback of previous ones
+
