@@ -41,6 +41,8 @@ List of supported libraries and classes (partial support) for the last release :
 
 Upside (not yet supported) :      none    
 
+>Warning: (from https://www.loggly.com/blog/benchmarking-5-popular-net-logging-libraries/) Microsoft recently changed the way its framework works from version 5 to 6. In version 5.0, the coder could make a static call to log functions, but we encountered numerous obstacles to get EntLib to work with version 6.0. The setup time for EntLib downgrades this library even though it was the second fastest.    
+
 
 
 
