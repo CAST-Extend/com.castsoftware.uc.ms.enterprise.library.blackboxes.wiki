@@ -143,7 +143,10 @@ none
 # Limitations and potential enhancements
 
 - methods other than logging or SQL access should be defined as collection, in order to favor DF engine not to stop on undefined methods (DF inside .NET Analyzer does not use on-the-fly algo).    
--  define same SQL targets also for [cast#lib]Database.read, to enable correctly the new QR "Avoid second order SQL injection". (QR new in AIP 8.2.15)            
+-  define same SQL targets also for [cast#lib]Database.read, to enable correctly the new QR "Avoid second order SQL injection". (QR new in AIP 8.2.15) 
+
+- IMPORTANT findings, since AIPCORE-1585 (8.3.20 & 1.2.4), the target should be named **Database.link** for C/S links. 
+This should be done in the blackbox file...         
 
 
 ## Release Notes
