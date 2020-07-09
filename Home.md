@@ -2,6 +2,11 @@ Welcome to the com.castsoftware.uc.ms.enterprise.library.blackboxes wiki!
 >Warning: The Extension described in this document is delivered as-is. This Extension is made available by CAST User Community and governed by Open Source License. Please consider all necessary steps to validate and to test the Extension in your environment before using it in production.        
 The extension is published under GNU LGPL v3 open source license
 
+
+>Urgent Notice: Since 8.3.20 (see AIPCORE-1658 = Split blackboxing of SQL injection and C/S links used by the analyzer) this extension is not sufficient for .Net accurrate C/S links.    
+Each Database.write should be also duplicated with Database.Link.   
+This will be done in next release, coming soon...    
+
 # Table of content
 - [Introduction](#introduction)
 - [In what situation should you install this extension?](#situation)
