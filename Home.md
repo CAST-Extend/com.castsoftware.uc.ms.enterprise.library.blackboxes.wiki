@@ -38,10 +38,10 @@ When a loging or SQL access MS Enterprise Library method is listed in the .NET a
 
 List of supported libraries and classes (partial support) for the last release :    
 
-| Library name             | namespace or class               | promoted in AIP since V. |
-| -------------------------|:-------------------------------- |:------------------------ |
-| MS Enterprise Library    | Microsoft.Practices.EnterpriseLibrary.Data.Database     | not yet                  |
-| MS Enterprise Library    | Microsoft.Practices.EnterpriseLibrary.Logging.LogWriter | not yet                  |
+| Library name             | namespace or class               | promoted in AIP since V. |promoted in .Net Analyzer since V. |
+| -------------------------|:-------------------------------- |:------------------------ |:------------------------ |
+| MS Enterprise Library    | Microsoft.Practices.EnterpriseLibrary.Data.Database     | not yet                  |not yet                  |
+| MS Enterprise Library    | Microsoft.Practices.EnterpriseLibrary.Logging.LogWriter | not yet                  |not yet                  |
 
 
 Upside (not yet supported) :      none    
