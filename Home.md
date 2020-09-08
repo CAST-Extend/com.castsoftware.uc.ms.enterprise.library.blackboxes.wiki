@@ -3,9 +3,8 @@ Welcome to the com.castsoftware.uc.ms.enterprise.library.blackboxes wiki!
 The extension is published under GNU LGPL v3 open source license
 
 
->Urgent Notice: **Since 8.3.20** (see AIPCORE-1658 = Split blackboxing of SQL injection and C/S links used by the analyzer) this extension is not sufficient for .Net accurrate C/S links.    
-Each `Database.write` should be also duplicated with a definition `Database.Link`.   
-This will be done in next release, coming soon...    
+>Urgent Notice 'FIXED in v2.5.0): **Since 8.3.20** (see AIPCORE-1658 = Split blackboxing of SQL injection and C/S links used by the analyzer) this extension is not sufficient for .Net accurrate C/S links.    
+Each `Database.write` should be also duplicated with a definition `Database.Link`.    
 
 # Table of content
 - [Introduction](#introduction)
