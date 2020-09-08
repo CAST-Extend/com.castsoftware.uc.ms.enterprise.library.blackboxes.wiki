@@ -128,8 +128,10 @@ Note: the number of searches varies depending on your AIP release : "of 22" is f
 # What results can you expect?
 
 Flaw searches for following QRs will be enabled for .NET applications using MS Enterprise library.     
-"Avoid Log forging vulnerabilities"     
-"Avoid SQL injection vulnerabilities"        
+"Avoid Log forging vulnerabilities"    
+"Avoid Log forging vulnerabilities through API requests"  
+"Avoid SQL injection vulnerabilities"   
+"Avoid SQL injection vulnerabilities through API requests"   
 
 Starting from these newly defined targets, the searches will try to resolve the parameters and eventually find a tainted input.      
 
@@ -148,10 +150,11 @@ none
 # Limitations and potential enhancements
 
 - methods other than logging or SQL access should be defined as collection, in order to favor DF engine not to stop on undefined methods (DF inside .NET Analyzer does not use on-the-fly algo).    
+
 -  define same SQL targets also for [cast#lib]Database.read, to enable correctly the new QR "Avoid second order SQL injection". (QR new in AIP 8.2.15) 
 
 - IMPORTANT findings, since AIPCORE-1585 (8.3.20 & 1.2.4), the target should be named **Database.link** for C/S links. 
-This should be done in the blackbox file...         
+Fixed in Release 2.5.0.           
 
 
 ## Release Notes
@@ -162,5 +165,7 @@ This should be done in the blackbox file...
 *  Defines 8 target methods for SQL injection
 
 ## Version 2.5.0 Release Notes
-* future release, based on feedback of previous ones
+* Added **Database.link** for C/S links created by .Net Analyzer. Introduced in 8.3.20 & 1.2.4.  
 
+## Version 2.6.0 Release Notes  
+* Future release based on feedback and systematic research  
