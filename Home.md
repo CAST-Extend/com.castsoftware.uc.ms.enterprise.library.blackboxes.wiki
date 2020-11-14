@@ -53,7 +53,9 @@ Upside (not yet supported) :      none
 <a name="AIPcompatibility"></a>
 # CAST AIP versions compatibility
 
-This extension is compatible with **all AIP versions from 8.3.3** and above, and will be also in future versions.
+This extension is compatible with **all AIP versions from 8.3.3** and above, and will be also in future versions.   
+However, due to the promotion in AIP 8.3.26, some definition would be in double for Security Analyzer.   
+For .Net Analyzer, the definition are required for accurate C/S links.   
 
 <a name="SupportedDBMS"></a>
 # Supported DBMS servers
@@ -120,7 +122,7 @@ As for any analysis, the following checks must be performed in order to ensure c
 **`Tested= 0 entrypoints, Found= 0 flaws`**     would be the sign that either the application does not use MS Enterprise Library loging directly, or that the blackbox did not apply correctly.    
 
 Same with **!!!Process flaw 7 of 22: SQL injection & Second order SQL injection**.     
-Note: the number of searches varies depending on your AIP release : "of 22" is for AIP 8.3.15.    
+Note: the number of searches varies depending on your AIP release. Could be 22, 23, 25,... : "of 22" is for AIP 8.3.15.    
 
 
 <a name="expect"></a>
@@ -131,6 +133,10 @@ Flaw searches for following QRs will be enabled for .NET applications using MS E
 "Avoid Log forging vulnerabilities through API requests"  
 "Avoid SQL injection vulnerabilities"   
 "Avoid SQL injection vulnerabilities through API requests"   
+"Avoid second order SQL injection"                  (do need a Database.read additional definition to work fully)   
+"Avoid second order Regular expression injection"   (do need a Database.read additional definition to work fully)
+"Avoid cross-site scripting (persistent)"           (do need a Database.read additional definition to work fully)
+
 
 Starting from these newly defined targets, the searches will try to resolve the parameters and eventually find a tainted input.      
 
@@ -148,9 +154,9 @@ none
 <a name="Limitations"></a>
 # Limitations and potential enhancements
 
-- methods other than logging or SQL access should be defined as collection, in order to favor DF engine not to stop on undefined methods (DF inside .NET Analyzer does not use on-the-fly algo).    
+- methods other than logging or SQL access should be defined as collection, in order to favor DF engine not to stop on undefined methods (DF inside .NET Analyzer does not use on-the-fly algorithm).    
 
--  define same SQL targets also for [cast#lib]Database.read, to enable correctly the new QR "Avoid second order SQL injection". (QR new in AIP 8.2.15) 
+-  define same SQL targets also for [cast#lib]Database.read, to enable correctly a series of QRs like "Avoid second order SQL injection". (QR new in AIP 8.2.15) 
 
 - IMPORTANT findings, since AIPCORE-1585 (8.3.20 & 1.2.4), the target should be named **Database.link** for C/S links. 
 Fixed in Release 2.5.0.           
@@ -167,4 +173,7 @@ Fixed in Release 2.5.0.
 * Added **Database.link** for C/S links created by .Net Analyzer. Introduced in 8.3.20 & 1.2.4.  
 
 ## Version 2.6.0 Release Notes  
+* Added **Database.link** definition for 3 additional methods for C/S links created by .Net Analyzer. 
+
+## Version 2.7.0 Release Notes  
 * Future release based on feedback and systematic research  
