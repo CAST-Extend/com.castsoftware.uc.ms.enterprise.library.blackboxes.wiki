@@ -30,10 +30,35 @@ This must be used even when the Dataflow Analyzer is not enabled, since .NET Ana
 # In what situation should you install this extension?
 When your .NET application uses MS Enterprise Library to write to log files and/or to access the database.    
 
-How can one notice such a configuration is required ?
-When a loging or SQL access MS Enterprise Library method is listed in the .NET analysis log :    
+How can one notice such a configuration is required ?   
 
-   
+1. When either Logging or Data MS Enterprise Library assembly is referenced in a .csproj or .vbproj file.   
+
+Sample for Logging:  
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=5.0.414.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Binaries\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
+    </Reference>
+
+Sample for Data:  
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Data, Version=6.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\External\Microsoft.Practices.EnterpriseLibrary.Data.dll</HintPath>
+    </Reference>
+
+
+2. When a logging or SQL access method from MS Enterprise Library is listed in the .NET analysis log :    
+
+This is a Information type of message like the following 👍 
+   `No implementation found for method "[Microsoft.Practices.EnterpriseLibrary.Data]Microsoft.Practices.EnterpriseLibrary.Data.Database.BeginExecuteNonQuery([System.Data]System.Data.Common.DbCommand,[mscorlib]System.AsyncCallback,[mscorlib]System.Object)" at C:\CAST\AipNode\data\deploy\my_app\main_sources\....\MyDataAccess.cs (257,13)->(267,21)`
+
+This message means that the .Net Analyzer has neither an implementation (.i.e. a .cs source file) nor a definition (standard or custom) for the method BeginExecuteNonQuery of the class Microsoft.Practices.EnterpriseLibrary.Data.Database.   
+
+So the engine responsible to create accurate C/S links does not know it is a Database.link method.   
+For each Database.link method defined, this engine tries to resolve the value of the parameter configured in the definition, and once resolved, allow assured C/S link to the tables, views and procedures found in the SQL statement.   
+
+So when you read such Information message in log, you know there is a great chance you have a missing link to the database.  A configuration must be done, which is the purpose of this extension.   
+
 
 List of supported libraries and classes (partial support) for the last release :    
 
@@ -119,7 +144,7 @@ As for any analysis, the following checks must be performed in order to ensure c
 
 
 2) Check that the search **!!!Process flaw 15 of 22: Log forging** has couple of entrypoints (the number of calls to logging target methods (info, warn, debug, fatal, verbose, ...). This is the number of flaw searches.     
-**`Tested= 0 entrypoints, Found= 0 flaws`**     would be the sign that either the application does not use MS Enterprise Library loging directly, or that the blackbox did not apply correctly.    
+**`Tested= 0 entrypoints, Found= 0 flaws`**     would be the sign that either the application does not use MS Enterprise Library logging directly, or that the blackbox did not apply correctly.    
 
 Same with **!!!Process flaw 7 of 22: SQL injection & Second order SQL injection**.     
 Note: the number of searches varies depending on your AIP release. Could be 22, 23, 25,... : "of 22" is for AIP 8.3.15.    
