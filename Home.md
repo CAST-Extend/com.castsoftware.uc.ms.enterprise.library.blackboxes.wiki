@@ -42,6 +42,7 @@ Sample for Logging:
     `</Reference>`    
 
 Sample for Data:  
+:::xml
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Data, Version=6.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\External\Microsoft.Practices.EnterpriseLibrary.Data.dll</HintPath>
