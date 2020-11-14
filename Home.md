@@ -58,7 +58,7 @@ This is a Information type of message like the following:
 This message means that the .Net Analyzer has neither an implementation (.i.e. a .cs source file) nor a definition (standard or custom) for the method BeginExecuteNonQuery of the class Microsoft.Practices.EnterpriseLibrary.Data.Database.   
 
 So the engine responsible to create accurate C/S links does not know it is a Database.link method.   
-For each Database.link method defined, this engine tries to resolve the value of the parameter configured in the definition, and once resolved, allow assured C/S link to the tables, views and procedures found in the SQL statement.   
+For each Database.link method defined, this engine tries to resolve the value of the parameter configured in the definition, and once resolved, creates assured C/S link to the tables, views and procedures found in the SQL statement.   
 
 So when you read such Information message in log, you know there is a great chance you have a missing link to the database.  A configuration must be done, which is the purpose of this extension.   
 
@@ -82,8 +82,8 @@ Upside (not yet supported) :      none
 # CAST AIP versions compatibility
 
 This extension is compatible with **all AIP versions from 8.3.3** and above, and will be also in future versions.   
-However, due to the promotion in AIP 8.3.26, some definition would be in double for Security Analyzer.   
-For .Net Analyzer, the definition are required for accurate C/S links.   
+However, due to the promotion of Database.write methods in AIP 8.3.26, some definition would be in double for Security Analyzer.   
+For .Net Analyzer, the definitions are required for accurate C/S links.   
 
 <a name="SupportedDBMS"></a>
 # Supported DBMS servers
@@ -122,6 +122,8 @@ As for any analysis, the following checks must be performed in order to ensure c
 **SecurityAnalyzer.log**     
 1) Check that the custom blackbox named **`MS.Enterprise.Library.Data+Logger.2.4.0`** (version will vary) has been loaded correctly as follow:              
 
+At the begining of Security Analyzer log, or inside the .Net Anlayzer log.   
+
 2019-09-02 19:24:30,179 [1] INFO  Adding blackbox C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.ms.enterprise.library.blackboxes.2.4.0\configuration\blackboxes\MS.Enterprise.Library.Data+Logger.blackbox.xml    
 2019-09-02 19:24:30,180 [1] INFO  Validating MS.Enterprise.Library.Data+Logger.2.4.0    
 2019-09-02 19:24:30,215 [1] WARN  A method overrides that existing method: [cast#lib]Database.write([cast#lib]!!0)    
@@ -156,7 +158,7 @@ Note: the number of searches varies depending on your AIP release. Could be 22, 
 <a name="expect"></a>
 # What results can you expect?
 
-Flaw searches for following QRs will be enabled for .NET applications using MS Enterprise library.     
+Flaw searches for following QRs will be enabled for .NET applications using MS Enterprise library (Logging or Data modules).     
 "Avoid Log forging vulnerabilities"    
 "Avoid Log forging vulnerabilities through API requests"  
 "Avoid SQL injection vulnerabilities"   
