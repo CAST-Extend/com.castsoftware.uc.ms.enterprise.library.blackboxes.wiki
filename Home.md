@@ -35,11 +35,12 @@ How can one notice such a configuration is required ?
 1. When either Logging or Data MS Enterprise Library assembly is referenced in a .csproj or .vbproj file.   
 
 Sample for Logging:  
-
-`    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=5.0.414.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">`    
-      `<SpecificVersion>False</SpecificVersion>`    
-      `<HintPath>..\Binaries\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>`    
-    `</Reference>`    
+~~~xml
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=5.0.414.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Binaries\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
+    </Reference>
+~~~
 
 Sample for Data:  
 ~~~xml
