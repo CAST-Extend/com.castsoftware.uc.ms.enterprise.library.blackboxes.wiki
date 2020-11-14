@@ -42,12 +42,12 @@ Sample for Logging:
     `</Reference>`    
 
 Sample for Data:  
-:::xml
+~~~xml
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Data, Version=6.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\External\Microsoft.Practices.EnterpriseLibrary.Data.dll</HintPath>
     </Reference>
-
+~~~
 
 2. When a logging or SQL access method from MS Enterprise Library is listed in the .NET analysis log :    
 
