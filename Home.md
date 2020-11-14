@@ -35,6 +35,7 @@ How can one notice such a configuration is required ?
 1. When either Logging or Data MS Enterprise Library assembly is referenced in a .csproj or .vbproj file.   
 
 Sample for Logging:  
+:::coldfusion
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=5.0.414.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Binaries\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
@@ -49,7 +50,7 @@ Sample for Data:
 
 2. When a logging or SQL access method from MS Enterprise Library is listed in the .NET analysis log :    
 
-This is a Information type of message like the following 👍 
+This is a Information type of message like the following:     
    `No implementation found for method "[Microsoft.Practices.EnterpriseLibrary.Data]Microsoft.Practices.EnterpriseLibrary.Data.Database.BeginExecuteNonQuery([System.Data]System.Data.Common.DbCommand,[mscorlib]System.AsyncCallback,[mscorlib]System.Object)" at C:\CAST\AipNode\data\deploy\my_app\main_sources\....\MyDataAccess.cs (257,13)->(267,21)`
 
 This message means that the .Net Analyzer has neither an implementation (.i.e. a .cs source file) nor a definition (standard or custom) for the method BeginExecuteNonQuery of the class Microsoft.Practices.EnterpriseLibrary.Data.Database.   
