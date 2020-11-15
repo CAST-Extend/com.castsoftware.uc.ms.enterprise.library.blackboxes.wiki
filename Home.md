@@ -24,7 +24,7 @@ Each `Database.write` should be also duplicated with a definition `Database.Link
 <a name="introduction"></a>
 # Introduction 
 This extension provides a blackbox file used for C/S link resolution inside the .NET analyzer.     
-This must be used even when the Dataflow Analyzer is not enabled, since .NET Analyzer uses CASTIL for accurate C/S links resolution (dataflow mode).      
+This must be used even when the User Input Security Data Flow Analyzer is not enabled, since .NET Analyzer uses by default CASTIL for accurate C/S links resolution (dataflow mode).      
 
 <a name="situation"></a>
 # In what situation should you install this extension?
@@ -50,12 +50,12 @@ Sample for Data:
     </Reference>
 ~~~
 
-2. When a logging or SQL access method from MS Enterprise Library is listed in the .NET analysis log :    
+2. When a logging or SQL access method from MS Enterprise Library is listed as not defined in the .NET analysis log :    
 
 This is a Information type of message like the following:     
    `No implementation found for method "[Microsoft.Practices.EnterpriseLibrary.Data]Microsoft.Practices.EnterpriseLibrary.Data.Database.BeginExecuteNonQuery([System.Data]System.Data.Common.DbCommand,[mscorlib]System.AsyncCallback,[mscorlib]System.Object)" at C:\CAST\AipNode\data\deploy\my_app\main_sources\....\MyDataAccess.cs (257,13)->(267,21)`
 
-This message means that the .Net Analyzer has neither an implementation (.i.e. a .cs source file) nor a definition (standard or custom) for the method BeginExecuteNonQuery of the class Microsoft.Practices.EnterpriseLibrary.Data.Database.   
+This message means that the .Net Analyzer encoutered a call of that method and it has neither an implementation (.i.e. a .cs source file) nor a definition (standard or custom) for the method BeginExecuteNonQuery of the class Microsoft.Practices.EnterpriseLibrary.Data.Database.   
 
 So the engine responsible to create accurate C/S links does not know it is a Database.link method.   
 For each Database.link method defined, this engine tries to resolve the value of the parameter configured in the definition, and once resolved, creates assured C/S link to the tables, views and procedures found in the SQL statement.   
@@ -204,6 +204,11 @@ Fixed in Release 2.5.0.
 
 ## Version 2.6.0 Release Notes  
 * Added **Database.link** definition for 3 additional methods for C/S links created by .Net Analyzer. 
+
+## Version 2.6.1 Release Notes  
+* Added **Database.link** definition for 1 additional method for C/S links created by .Net Analyzer. 
+* Changed 1 AddInParameter() singanture definition from collection to sanitization.   
+* Renamed 2 backup files to avoid duplicated loading introduced in 2.6.0.   
 
 ## Version 2.7.0 Release Notes  
 * Future release based on feedback and systematic research  
