@@ -207,8 +207,12 @@ Fixed in Release 2.5.0.
 
 ## Version 2.6.1 Release Notes  
 * Added **Database.link** definition for 1 additional method for C/S links created by .Net Analyzer. 
-* Changed 1 AddInParameter() singanture definition from collection to sanitization.   
+* Changed 1 AddInParameter() signature definition from collection to sanitization.   
 * Renamed 2 backup files to avoid duplicated loading introduced in 2.6.0.   
+
+## Version 2.6.2 Release Notes  
+* Added **Database.link** definition for 1 additional method for C/S links created by .Net Analyzer.  
+* Added several methods as collection   
 
 ## Version 2.7.0 Release Notes  
 * Future release based on feedback and systematic research  
