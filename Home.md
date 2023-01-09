@@ -28,7 +28,16 @@ This must be used even when the User Input Security Data Flow Analyzer is not en
 
 <a name="situation"></a>
 # In what situation should you install this extension?
-When your .NET application uses MS Enterprise Library to write to log files and/or to access the database.    
+When your .NET application uses `MS Enterprise Library` to write to log files and/or to access the database.    
+
+There have been several releases of the Microsoft Enterprise Library, each of which includes the Microsoft.Practices.EnterpriseLibrary.Data library:
+
+* Enterprise Library 1.0: This was the first release of the `Enterprise Library`, which was released in January 2005.
+* Enterprise Library 2.0: This release was released in June 2006, including the `Data Access Application Block`, which is now known as the `Microsoft.Practices.EnterpriseLibrary.Data library`.
+* Enterprise Library 3.0: This release was released in January 2007.
+* Enterprise Library 4.0: This release was released in June 2008.
+* Enterprise Library 5.0: This release was released in April 2011.
+* Enterprise Library 6.0: This release was released in October 2013.
 
 How can one notice such a configuration is required ?   
 
